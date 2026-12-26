@@ -1,30 +1,55 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:personal_profile_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'Welcome screen shows 3D animated character and opens Personal Profile',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const PersonalProfileApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(find.text("Hi, I'm Warda Mehmood"), findsOneWidget);
+      expect(find.text('Software Engineering Student'), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text('Explore Profile'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      await tester.ensureVisible(find.text('Explore Profile'));
+      await tester.tap(find.text('Explore Profile'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.text('Personal Profile'), findsOneWidget);
+      expect(find.text('Warda Mehmood'), findsOneWidget);
+      expect(find.text('About Me'), findsOneWidget);
+      expect(find.text('Skills & Interests'), findsOneWidget);
+      expect(find.text('SEO (Search Engine Optimization)'), findsOneWidget);
+      expect(find.text('Digital Marketing'), findsOneWidget);
+      expect(find.byType(SkillTile), findsAtLeastNWidgets(3));
+      expect(find.byType(Row), findsWidgets);
+      expect(find.byType(Column), findsWidgets);
+
+      await tester.ensureVisible(find.text('Say Hello'));
+      await tester.tap(find.text('Say Hello'));
+      await tester.pump();
+      expect(
+        find.text('Hello! Thanks for checking out my profile.'),
+        findsOneWidget,
+      );
+
+      await tester.ensureVisible(find.text('Contact Me'));
+      await tester.tap(find.text('Contact Me'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('github.com/WardaMehmood'), findsOneWidget);
+
+      await tester.tap(find.text('Close'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('github.com/WardaMehmood'), findsNothing);
+    },
+  );
 }
